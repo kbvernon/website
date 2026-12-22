@@ -208,13 +208,15 @@ nav.site-nav {
         visibility: hidden;
     }
 
-    a[aria-current],
-    a:hover {
+    a[aria-current] {
         color: var(--color-text);
+        font-weight: 600;
     }
 
-    a[aria-current] {
-        font-weight: 600;
+    @media (hover: hover) {
+        a:hover {
+            color: var(--color-text);
+        }
     }
 }
 
