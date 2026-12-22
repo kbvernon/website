@@ -21,11 +21,12 @@
     --font-size-nav: 1rem;
     --font-size-bib-data: 0.875rem;
     --font-size-print: 11pt;
-    --color-muted: #555;
-    --color-border: #ccc;
-    --color-ink: black;
-    --color-paper: white;
-    --color-text: black;
+    color-scheme: light dark;
+    --color-muted: light-dark(#555, #aaa);
+    --color-border: light-dark(#ccc, #444);
+    --color-ink: light-dark(black, white);
+    --color-paper: light-dark(white, black);
+    --color-text: light-dark(black, white);
     --gap-bib-meta: 0.3em;
     --gap-icon: 0.4em;
     --gap-icon-btn: 0.2em;
@@ -52,6 +53,8 @@ body {
     font-weight: 350;
     line-height: 1.6;
     width: 100%;
+    background: var(--color-paper);
+    color: var(--color-text);
 }
 
 .page-layout {
@@ -575,6 +578,10 @@ header.cv-header {
 }
 
 @media print {
+    :root {
+        color-scheme: light;
+    }
+
     html {
         font-size: var(--font-size-print);
     }
